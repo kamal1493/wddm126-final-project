@@ -4,20 +4,14 @@ const projectName = "WDDM 126 Final Project";
 
 // Function to display project information
 function showProjectInfo() {
-    const message = "My project is working successfully!";
+    const dateElement = document.getElementById("date");
 
-    // Display a message in the terminal
-    console.log(message);
-
-    // Display today's date on the webpage
-    if (typeof document !== "undefined") {
-        const dateElement = document.getElementById("date");
-
-        if (dateElement) {
-            dateElement.textContent = "Project: " + projectName;
-        }
+    if (dateElement) {
+        const currentDate = dayjs().format("MMMM D, YYYY");
+        dateElement.textContent = projectName + " | " + currentDate;
     }
 }
 
-// Run the function
-showProjectInfo();
+// Run the function when the page loads
+document.addEventListener("DOMContentLoaded", showProjectInfo);
+
