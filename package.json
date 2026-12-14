@@ -1,0 +1,28 @@
+{
+  "name": "wddm126-final-project",
+  "version": "1.0.0",
+  "description": "This repository contains my WDDM 126 final project.",
+  "main": "index.js",
+  "scripts": {
+  "start": "node src/script.js",
+  "dev": "nodemon src/script.js"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kamal1493/wddm126-final-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/kamal1493/wddm126-final-project/issues"
+  },
+  "homepage": "https://github.com/kamal1493/wddm126-final-project#readme",
+  "dependencies": {
+    "dayjs": "^1.11.23"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
