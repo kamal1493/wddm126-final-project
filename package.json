@@ -4,9 +4,9 @@
   "description": "This repository contains my WDDM 126 final project.",
   "main": "index.js",
   "scripts": {
-  "start": "node src/script.js",
-  "dev": "nodemon src/script.js"
-},
+    "start": "node src/script.js",
+    "dev": "nodemon src/script.js"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kamal1493/wddm126-final-project.git"
