@@ -2,16 +2,39 @@
 // Project information
 const projectName = "WDDM 126 Final Project";
 
-// Function to display project information
-function showProjectInfo() {
-    const dateElement = document.getElementById("date");
+// Use Day.js in the browser or Node.js
+let dateLibrary;
 
-    if (dateElement) {
-        const currentDate = dayjs().format("MMMM D, YYYY");
-        dateElement.textContent = projectName + " | " + currentDate;
-    }
+if (typeof dayjs !== "undefined") {
+    dateLibrary = dayjs;
+} else if (typeof require === "function") {
+    dateLibrary = require("dayjs");
 }
 
-// Run the function when the page loads
-document.addEventListener("DOMContentLoaded", showProjectInfo);
+// Function to display project information
+function showProjectInfo() {
+    const currentDate = dateLibrary
+        ? dateLibrary().format("MMMM D, YYYY")
+        : new Date().toLocaleDateString("en-US");
 
+    const message = projectName + " | " + currentDate;
+
+    // Display information on the webpage
+    if (typeof document !== "undefined") {
+        const dateElement = document.getElementById("date");
+
+        if (dateElement) {
+            dateElement.textContent = message;
+        }
+    }
+
+    // Display information in the terminal
+    console.log(message);
+}
+
+// Run in the browser or Node.js
+if (typeof document !== "undefined") {
+    document.addEventListener("DOMContentLoaded", showProjectInfo);
+} else {
+    showProjectInfo();
+}
